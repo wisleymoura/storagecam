@@ -204,6 +204,25 @@ img,svg{display:block;max-width:100%}
 </div></section>
 
 <style>
+.visoes{background:var(--petroleo)}
+.visoes .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px 80px;align-items:center}
+.visoes .txt{display:grid;gap:20px;justify-items:start}
+.visoes .lead,.visoes .nota{color:var(--suave)}
+.visoes .nota{font-size:16px}
+.visoes .b{margin-top:12px}
+.aparelho{justify-self:center;display:block;width:min(340px,100%);border-radius:44px;overflow:hidden;box-shadow:0 0 0 9px #02121A,0 40px 80px rgba(1,14,19,.45)}
+.aparelho img{width:100%;height:auto}
+@media(max-width:860px){.visoes .w{grid-template-columns:minmax(0,1fr)}.aparelho{width:min(300px,100% - 18px)}}
+</style>
+<section class="visoes faixa" id="visoes"><div class="w">
+<div class="txt"><h2>Todas as câmeras do jeito que você quer ver</h2>
+<p class="lead">Crie uma visão para a noite, outra para quando viajar. Arraste as câmeras, mude o tamanho de cada uma e aproxime só a parte da imagem que importa.</p>
+<a class="b b1" href="visoes.html">Experimentar agora</a>
+<p class="nota">Esta tela chega na versão em aplicativo, que está em testes.</p></div>
+<a class="aparelho" href="visoes.html" aria-label="Experimentar a tela de câmeras"><img src="assets/visoes.jpg" alt="Tela do celular com cinco câmeras em tamanhos diferentes: entrada, portão, garagem, sala e quintal" width="758" height="1280" loading="lazy"></a>
+</div></section>
+
+<style>
 .drive{background:var(--agua);color:var(--tinta)}
 .drive .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 80px;align-items:center}
 .drive .txt{display:grid;gap:20px;justify-items:start}
@@ -299,7 +318,7 @@ img,svg{display:block;max-width:100%}
 
 <footer class="pe"><div class="w">
 <div class="linha"><img src="assets/simbolo.svg" alt="StorageCam" width="464" height="404" loading="lazy">
-<nav aria-label="Rodapé"><a href="privacidade.html">Política de Privacidade</a><a href="https://github.com/wisleymoura/storagecam">Projeto no GitHub</a><a href="https://github.com/wisleymoura/storagecam/issues">Tirar uma dúvida</a></nav></div>
+<nav aria-label="Rodapé"><a href="visoes.html">Tela de câmeras</a><a href="privacidade.html">Política de Privacidade</a><a href="https://github.com/wisleymoura/storagecam">Projeto no GitHub</a><a href="https://github.com/wisleymoura/storagecam/issues">Tirar uma dúvida</a></nav></div>
 <p>Projeto independente, sem vínculo com a Intelbras ou o Google. Intelbras, Mibo, Google Drive e Android são marcas de seus donos. As telas desta página são ilustrativas.</p>
 </div></footer>
 
