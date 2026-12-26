@@ -1,8 +1,331 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StorageCam</title><meta name="description" content="Grava as câmeras da sua casa num celular Android e envia os vídeos com movimento para o seu Google Drive."><style>:root{color-scheme:light dark;--f:#e4eeec;--t:#10201e;--a:#435653;--l:#0a5f63}@media(prefers-color-scheme:dark){:root{--f:#0b1413;--t:#eef5f3;--a:#b4c5c1;--l:#86d6d3}}body{margin:0;background:var(--f);color:var(--t);font:17px/1.55 -apple-system,system-ui,sans-serif}main{max-width:640px;margin:auto;padding:48px 20px 64px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}h2{font-size:20px;margin:32px 0 8px}a{color:var(--l)}small{color:var(--a)}</style></head><body><main>
-<h1>StorageCam</h1>
-<p>O StorageCam transforma um celular Android em gravador das câmeras da sua casa. Ele recebe o vídeo pela rede local e envia os trechos com movimento para o seu Google Drive. Assim, se alguém levar a câmera, a gravação já está guardada fora dela.</p>
-<h2>Como usa o Google Drive</h2>
-<p>Você entra com a sua conta Google e autoriza o acesso. O StorageCam cria uma pasta no seu Drive e envia os vídeos para ela, direto do celular. Ele só tem acesso aos arquivos que ele mesmo criou e não vê o restante do seu Drive.</p>
-<h2>Privacidade</h2>
-<p>Não temos servidor: os vídeos e os dados de acesso ficam no seu celular e no seu Drive. Leia a <a href="privacidade.html">Política de Privacidade</a>.</p>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StorageCam grava suas câmeras Mibo no Google Drive</title>
+<meta name="description" content="Grava as câmeras Intelbras Mibo num celular Android e envia os vídeos com movimento para o seu Google Drive.">
+<meta name="theme-color" content="#041C25">
+<link rel="canonical" href="https://wisleymoura.github.io/storagecam/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="StorageCam">
+<meta property="og:title" content="Se levarem a câmera, o vídeo fica com você">
+<meta property="og:description" content="Um celular Android antigo grava suas câmeras Mibo e envia os minutos com movimento para o seu Google Drive.">
+<meta property="og:url" content="https://wisleymoura.github.io/storagecam/">
+<meta property="og:image" content="https://wisleymoura.github.io/storagecam/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--abismo:#041C25;--fundo:#062630;--petroleo:#0F5263;--ciano:#2FA2B0;--agua:#8FE6DA;--neve:#F1F7F7;--tinta:#06303B;--suave:#B5D6D8;--suave-claro:#35606B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--abismo);color:var(--neve);font:400 18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06}
+h3{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.nq{white-space:nowrap}
+::selection{background:var(--agua);color:var(--tinta)}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:3px;border-radius:8px}
+.w{width:min(1200px,100% - 48px);margin-inline:auto}
+.faixa{padding-block:clamp(80px,10vw,136px)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:34em}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;font-weight:600;font-size:17px;text-decoration:none;transition:background-color .18s,transform .18s}
+.b:active{transform:scale(.98)}
+.b1{background:var(--agua);color:var(--tinta)}.b1:hover{background:#B9F5E9}
+.b2{box-shadow:inset 0 0 0 1.5px rgba(201,255,243,.4)}.b2:hover{background:rgba(201,255,243,.1)}
+.vidro{background:rgba(160,232,228,.1);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(201,255,243,.16)}
+.pula{position:absolute;left:16px;top:-80px;z-index:9;background:var(--agua);color:var(--tinta);padding:12px 20px;border-radius:24px}
+.pula:focus{top:12px}
+@media(max-width:600px){.w{width:calc(100% - 40px)}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pula" href="#conteudo">Ir para o conteúdo</a>
+
+<style>
+.topo{position:absolute;inset:0 0 auto;z-index:5}
+.topo .w{display:flex;align-items:center;gap:32px;min-height:88px}
+.topo img{width:216px;height:auto}
+.topo nav{display:flex;gap:4px;margin-left:auto}
+.topo nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:16px;font-weight:500;text-decoration:none}
+.topo nav a:hover{text-decoration:underline}
+@media(max-width:760px){.topo img{width:178px}.topo .so-largo{display:none}.topo nav a{padding:0 0 0 14px}}
+.hero{position:relative;overflow:clip;background:linear-gradient(112deg,var(--abismo) 34%,#0C4757 78%,#11606F)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(900px,100svh);padding-block:112px 64px}
+.hero h1{font-size:clamp(42px,5.7vw,78px);line-height:1}
+.hero .lead{margin-top:28px;color:var(--suave);max-width:29em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.fase{margin-top:22px;font-size:16px;color:var(--suave)}
+.cena{position:relative;height:660px}
+.cena>img{position:absolute;width:580px;max-width:none;left:-64px;top:36px}
+.fone{position:absolute;right:0;top:104px;width:296px;border-radius:44px;padding:22px 18px 18px;background:rgba(5,40,51,.56);display:grid;gap:4px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 0 0 1.5px rgba(201,255,243,.26),0 40px 80px rgba(1,14,19,.45)}
+.fone .cartao{padding:14px 10px}.fone .cartao+.cartao{border-top:1px solid rgba(201,255,243,.2)}
+.fone b{font-weight:600}
+.fone .tit{font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.fone small{display:block;font-size:14px;line-height:1.4;color:#CFE8E8}
+.cam{display:flex;align-items:center;gap:12px;min-height:58px;font-size:16px;line-height:1.25}
+.cam+.cam{border-top:1px solid rgba(201,255,243,.16)}
+.cam>span{flex:1}
+.lente{flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#02141B 0 36%,transparent 39%),linear-gradient(140deg,#B5F0EA,#237F92 55%,#0B4250)}
+.fone .ir{margin-top:10px;display:flex;align-items:center;justify-content:center;height:52px;border-radius:26px;background:var(--agua);color:var(--tinta);font-weight:600;font-size:16px}
+.barra{display:block;height:8px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,var(--agua) 34%,rgba(2,20,27,.5) 34%)}
+@keyframes chega{from{opacity:0;transform:translateY(28px)}}
+.cena>img{animation:chega 1s cubic-bezier(.2,.8,.2,1)}
+.fone{animation:chega 1s .14s cubic-bezier(.2,.8,.2,1) backwards}
+@media(max-width:960px){.hero .w{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:120px 72px;gap:48px}.cena{width:min(600px,100%);margin-inline:auto}}
+@media(max-width:600px){.cena{height:720px}.cena>img{width:350px;left:-26px;top:0}.fone{top:196px;width:min(296px,100%)}.acoes .b{width:100%}.hero .w{padding-bottom:56px}}
+</style>
+<header class="topo"><div class="w">
+<a href="./" aria-label="StorageCam, início"><img src="assets/logo-escuro.svg" alt="StorageCam" width="2034" height="456"></a>
+<nav aria-label="Principal"><a class="so-largo" href="#como-funciona">Como funciona</a><a class="so-largo" href="#privacidade">Privacidade</a><a href="#passos">Passos</a><a href="https://github.com/wisleymoura/storagecam">GitHub</a></nav>
+</div></header>
+
+<main id="conteudo">
+<section class="hero"><div class="w">
+<div>
+<h1>Se levarem a câmera, o vídeo fica com você</h1>
+<p class="lead">O StorageCam usa um celular Android antigo para gravar suas câmeras Intelbras Mibo. Os minutos com movimento vão para o Google Drive que você já tem.</p>
+<div class="acoes"><a class="b b1" href="#passos">Ver os três passos</a><a class="b b2" href="#como-funciona">Simular a gravação</a></div>
+<p class="fase">Em fase de testes. Ainda não há versão para baixar.</p>
+</div>
+<div class="cena" aria-hidden="true">
+<img src="assets/simbolo.svg" alt="" width="464" height="404">
+<div class="fone vidro">
+<div class="cartao"><p class="tit">Gravando 3 câmeras</p><small style="margin-top:8px">Os minutos com movimento vão para o Google Drive</small></div>
+<div class="cartao" style="padding-block:6px">
+<div class="cam"><i class="lente"></i><span><b>Entrada</b><small>Tudo enviado</small></span></div>
+<div class="cam"><i class="lente"></i><span><b>Garagem</b><small>Enviando agora</small></span></div>
+<div class="cam"><i class="lente"></i><span><b>Quintal</b><small>Sem movimento</small></span></div>
+</div>
+<div class="cartao"><small style="display:flex;justify-content:space-between"><b>Espaço no Drive</b>livre</small><span class="barra"></span></div>
+<div class="ir">Parar gravação</div>
+</div>
+</div>
+</div></section>
+
+<style>
+.preco{background:var(--neve);color:var(--tinta)}
+.preco .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 80px;align-items:center}
+.preco .lead{margin-top:24px;color:var(--suave-claro)}
+.conta>div{padding-block:32px}
+.conta>div+div{border-top:2px solid var(--ciano)}
+.conta dt{font-size:20px;line-height:1.35;color:var(--suave-claro)}
+.conta dd{margin-top:8px;font-size:clamp(56px,8vw,112px);line-height:1;font-weight:600;letter-spacing:-.045em;white-space:nowrap}
+.conta .sua dd{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.035em;color:#0F6172}
+.preco small{display:block;margin-top:4px;font-size:15px;color:var(--suave-claro)}
+@media(max-width:860px){.preco .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="preco faixa" id="custo"><div class="w">
+<div><h2>Para que pagar mais uma nuvem? Use a que você já tem</h2>
+<p class="lead">Os vídeos com movimento vão para uma pasta no seu próprio Google Drive e usam o espaço que a sua conta já oferece.</p></div>
+<div><dl class="conta">
+<div><dt>Nuvem para câmera, 30 dias de gravação de 1 câmera, por mês</dt><dd>R$ 43,90</dd></div>
+<div class="sua"><dt>Com o StorageCam, os vídeos ficam no</dt><dd>seu Google Drive</dd></div>
+</dl><small>Preço de dezembro de 2026, pode mudar. O tempo guardado no Drive depende do espaço livre na sua conta.</small></div>
+</div></section>
+
+<style>
+.minutos{background:var(--fundo)}
+.cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.cab p{color:var(--suave)}
+.hora{margin-top:56px;border-radius:32px;padding:clamp(20px,3.4vw,44px);background:#0B3B49;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.linha-h{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:clamp(1px,.28vw,4px);align-items:end;height:clamp(150px,17vw,220px);cursor:pointer;touch-action:manipulation}
+.linha-h i{height:42%;border-radius:clamp(2px,.4vw,5px);background:#46707A;transition:height .45s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.linha-h i:hover{background:#6B929A}
+.linha-h .vai{height:74%;background:#3FA9B6}
+.linha-h .mov{height:100%;background:var(--agua)}
+.marcas{display:flex;justify-content:space-between;margin-top:12px;font-size:15px;color:var(--suave);font-variant-numeric:tabular-nums}
+.legenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;margin-top:32px;padding-top:32px;border-top:1px solid rgba(201,255,243,.22)}
+.legenda h3{display:flex;align-items:center;gap:12px;font-size:24px}
+.legenda h3::before{content:"";width:10px;height:24px;border-radius:4px;background:var(--agua)}
+.legenda .fica h3::before{background:#6B929A}
+.legenda p{margin-top:10px;color:var(--suave)}
+.legenda output{display:block;margin-top:14px;font-size:20px;font-weight:600}
+.testar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px;color:var(--suave)}
+.testar button{border:0;background:none;color:var(--neve);font-family:inherit;cursor:pointer}
+.testar button+button{box-shadow:none;padding:0 12px;text-decoration:underline;text-underline-offset:.2em}
+.fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:40px}
+.fatos p{margin-top:8px;color:var(--suave)}
+@media(max-width:860px){.cab,.fatos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hora{margin-inline:-8px;border-radius:26px}.legenda{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="minutos faixa" id="como-funciona"><div class="w">
+<div class="cab"><h2>Só o que se mexe vai para o Drive</h2>
+<p class="lead">O celular grava o tempo todo, em arquivos de 1 minuto. Abaixo está uma hora de gravação, com um traço para cada minuto. Toque em qualquer um para simular um movimento.</p></div>
+<div class="hora">
+<div class="linha-h" id="linha" role="img" aria-label="Uma hora de gravação, um traço por minuto"></div>
+<div class="marcas"><span>3h00</span><span>3h30</span><span>4h00</span></div>
+<div class="legenda">
+<div><h3>Com movimento</h3><p>Vai para o seu Drive, junto com o minuto anterior e o seguinte.</p><output id="sobe">7 minutos no Drive</output></div>
+<div class="fica"><h3>Sem movimento</h3><p>Fica até 24 horas no celular, caso você precise conferir, e depois é apagado.</p><output id="fica">53 minutos só no celular</output></div>
+</div>
+</div>
+<div class="testar"><button class="b b2" type="button" id="mais">Simular outro movimento</button><button class="b" type="button" id="limpa">Recomeçar</button></div>
+<div class="fatos">
+<div><h3>Sem internet, o vídeo espera</h3><p>Fica guardado no celular e sobe quando a conexão voltar.</p></div>
+<div><h3>O cartão da câmera continua gravando</h3><p>O cartão de memória segue funcionando normalmente, como antes.</p></div>
+<div><h3>Câmera com IP novo é encontrada</h3><p>Ele procura a câmera na rede e corrige o cadastro sozinho.</p></div>
+</div>
+</div></section>
+
+<style>
+.caminho{background:var(--neve);color:var(--tinta)}
+.caminho h2{max-width:15em}
+.rota{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:72px}
+.rota li{position:relative}
+.rota li:not(:last-child)::after{content:"";position:absolute;top:75px;left:174px;right:-24px;height:4px;border-radius:2px;background:var(--ciano)}
+.rota svg{width:150px;height:150px}
+.rota h3{margin-top:28px;font-size:26px}
+.rota p{margin-top:10px;color:var(--suave-claro);max-width:25em}
+@media(max-width:860px){.rota{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:48px}.rota li{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:22px}.rota svg{width:88px;height:88px;grid-row:1/3}.rota h3{margin-top:4px;font-size:23px}.rota li:not(:last-child)::after{top:100px;bottom:-28px;left:42px;right:auto;width:4px;height:auto}}
+</style>
+<section class="caminho faixa"><div class="w">
+<h2>O vídeo passa da câmera ao celular e do celular ao seu Drive</h2>
+<ol class="rota">
+<li><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="75" fill="#0F5263"/><circle cx="75" cy="75" r="46" fill="#8FE6DA"/><circle cx="75" cy="75" r="25" fill="#041C25"/><path d="M61 74a14 14 0 0 1 13-13" fill="none" stroke="#F1F7F7" stroke-width="5" stroke-linecap="round"/></svg>
+<h3>Câmera Mibo</h3><p>Fica na rede da casa. Você precisa da chave de acesso criada no cadastro do app Mibo.</p></li>
+<li><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="75" fill="#0F5263"/><rect x="48" y="27" width="54" height="96" rx="13" fill="#8FE6DA"/><rect x="55" y="38" width="40" height="66" rx="5" fill="#041C25"/><path d="M83 47 65 74h10l-6 21 17-28H76z" fill="#F1F7F7"/><rect x="66" y="110" width="18" height="5" rx="2.500" fill="#0F5263"/></svg>
+<h3>Celular Android</h3><p>Grava e analisa cada minuto. Fica ligado na tomada, no <span class="nq">Wi-Fi</span>, em local ventilado e escondido.</p></li>
+<li><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="75" fill="#0F5263"/><g transform="translate(11 10) scale(.246)"><path fill="#8FE6DA" d="M86.550 283.510A78 78 0 0 0 146 412H354A98 98 0 0 0 362 216.330A146 146 0 0 1 86.550 283.510Z"/><path fill-rule="evenodd" fill="#F1F7F7" d="M88 216a128 128 0 1 0 256 0a128 128 0 1 0-256 0ZM150 216a66 66 0 1 0 132 0a66 66 0 1 0-132 0Z"/></g></svg>
+<h3>Seu Google Drive</h3><p>Recebe os vídeos numa pasta criada pelo StorageCam, na sua própria conta.</p></li>
+</ol>
+</div></section>
+
+<style>
+.drive{background:var(--agua);color:var(--tinta)}
+.drive .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 80px;align-items:center}
+.drive .txt{display:grid;gap:20px;justify-items:start}
+.drive .b{margin-top:12px;background:var(--tinta);color:var(--neve)}.drive .b:hover{background:#0F5263}
+.pastas{position:relative;border-radius:32px;padding:14px;background:var(--tinta);color:var(--neve)}
+.pasta{display:flex;align-items:center;gap:16px;min-height:76px;padding:0 18px;font-size:19px;font-weight:500}
+.pasta svg{flex:none;width:34px;height:34px}
+.pasta.vista{min-height:112px;border-radius:22px;background:#0F5263;font-size:23px;font-weight:600}
+.pasta.vista svg{width:46px;height:46px}
+.oculto{position:relative;margin-top:8px;border-radius:22px;overflow:hidden}
+.fosco{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;text-align:center;padding:20px;font-size:21px;font-weight:600;background:rgba(28,96,110,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(201,255,243,.2)}
+@media(max-width:860px){.drive .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="drive faixa" id="privacidade"><div class="w">
+<div class="txt"><h2>No seu Drive, ele só vê o que enviou</h2>
+<p class="lead">Você entra com a sua conta Google e autoriza o acesso. O StorageCam cria uma pasta no seu Drive e envia os vídeos direto do celular, sem ver o restante dos seus arquivos.</p>
+<p class="lead">Não temos servidor. Os vídeos e os dados de acesso ficam no seu celular e no seu Drive, e você pode retirar a autorização na sua conta Google quando quiser.</p>
+<a class="b" href="privacidade.html">Ler a Política de Privacidade</a></div>
+<div class="pastas" role="img" aria-label="No Drive, a pasta StorageCam aparece nítida e as outras pastas ficam atrás de um vidro fosco">
+<div class="pasta vista"><svg viewBox="0 0 34 34"><path d="M2 8a4 4 0 0 1 4-4h7l4 4h11a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#8FE6DA"/></svg>StorageCam</div>
+<div class="oculto"><div class="pasta"><svg viewBox="0 0 34 34"><path d="M2 8a4 4 0 0 1 4-4h7l4 4h11a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#B5D6D8"/></svg>Fotos da família</div><div class="pasta"><svg viewBox="0 0 34 34"><path d="M2 8a4 4 0 0 1 4-4h7l4 4h11a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#B5D6D8"/></svg>Documentos</div><div class="pasta"><svg viewBox="0 0 34 34"><path d="M2 8a4 4 0 0 1 4-4h7l4 4h11a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#B5D6D8"/></svg>Trabalho</div><div class="fosco">O resto do seu Drive fica fora do alcance</div></div>
+</div>
+</div></section>
+
+<style>
+.inst{background:var(--abismo)}
+.inst .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px 80px;align-items:start}
+.passos{list-style:none;counter-reset:p;display:grid;gap:44px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:28px;position:relative}
+.passos li::before{content:counter(p);grid-row:1/3;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--agua);color:var(--tinta);font-size:24px;font-weight:600}
+.passos li:not(:last-child)::after{content:"";position:absolute;left:26px;top:68px;bottom:-32px;width:4px;border-radius:2px;background:var(--petroleo)}
+.passos h3{font-size:clamp(23px,2.2vw,30px);line-height:1.2;padding-top:9px}
+.passos p{margin-top:10px;color:var(--suave);max-width:32em}
+@media(max-width:860px){.inst .w{grid-template-columns:minmax(0,1fr)}.passos li{column-gap:20px}}
+</style>
+<section class="inst faixa" id="passos"><div class="w">
+<h2>Pronto em três passos</h2>
+<ol class="passos">
+<li><h3>Deixe um celular Android em casa</h3><p>Ligado na tomada e no mesmo <span class="nq">Wi-Fi</span> das câmeras.</p></li>
+<li><h3>Escolha as câmeras</h3><p>O StorageCam procura na rede. Você dá um nome a cada uma e digita a chave de acesso.</p></li>
+<li><h3>Conecte o Google Drive</h3><p>Entre na sua conta e toque em Permitir. A pasta das gravações é criada sozinha.</p></li>
+</ol>
+</div></section>
+
+<style>
+.limites{background:var(--neve);color:var(--tinta)}
+.limites .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 80px;align-items:start}
+.limites .lead{margin-top:20px;color:var(--suave-claro)}
+.limites details{border-top:1px solid #B9D0D3}
+.limites details:last-child{border-bottom:1px solid #B9D0D3}
+.limites summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;padding-block:14px;font-size:21px;line-height:1.3;font-weight:600;cursor:pointer;list-style:none}
+.limites summary::-webkit-details-marker{display:none}
+.limites summary svg{flex:none;width:24px;height:24px;transition:rotate .25s}
+.limites details[open] summary svg{rotate:45deg}
+.limites summary:hover{color:#0F6172}
+.limites details p{padding:0 44px 26px 0;color:var(--suave-claro)}
+@media(max-width:900px){.limites .w{grid-template-columns:minmax(0,1fr)}}
+.pe{background:var(--abismo);padding-block:64px 48px}
+.pe .w{display:grid;gap:36px}
+.pe .linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.pe img{width:64px;height:auto}
+.pe nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+.pe nav a{display:inline-flex;align-items:center;min-height:44px}
+.pe p{font-size:15px;color:var(--suave);max-width:52em}
+</style>
+<section class="limites faixa" id="limites"><div class="w">
+<div><h2>O que pode falhar</h2><p class="lead">O StorageCam guarda o vídeo fora da câmera e não substitui um sistema de segurança. Conheça os limites dele.</p></div>
+<div id="perguntas">
+<details open><summary>E se faltar energia?</summary><p>Câmeras e roteador param, e a gravação para junto. Um nobreak pequeno resolve quedas curtas.</p></details>
+<details><summary>E se levarem também o celular?</summary><p>Você perde o que ainda não foi enviado. Em geral, é o último minuto ou dois.</p></details>
+<details><summary>Ele pode enviar vídeo sem nada importante?</summary><p>Sim. Chuva, árvores, faróis e a troca para visão noturna contam como movimento. A sensibilidade de cada câmera pode ser ajustada.</p></details>
+<details><summary>O Google Drive pode encher?</summary><p>Pode, porque os vídeos ocupam o espaço da sua conta. Apagar vídeos antigos vem desligado, porque a exclusão no Drive é definitiva. No painel você escolhe por quantos dias quer guardar.</p></details>
+<details><summary>Dá para usar OneDrive ou Dropbox?</summary><p>Dá, mas a configuração é feita por linha de comando. O iCloud exige um novo login a cada 30 dias.</p></details>
+<details><summary>Posso abrir o painel em outro aparelho?</summary><p>Sim, dentro do <span class="nq">Wi-Fi</span> da casa. A conexão não é criptografada, então use uma senha exclusiva e nunca abra essa porta para a internet.</p></details>
+<details><summary>Quem pegar o celular vê minhas senhas?</summary><p>As chaves das câmeras e o acesso à nuvem ficam no aparelho, legíveis por quem tiver o celular desbloqueado. Use bloqueio de tela.</p></details>
+</div>
+</div></section>
+
+<style>
+.fim{background:var(--petroleo)}
+.fim .w{display:grid;gap:clamp(48px,6vw,80px)}
+.fim .marca{width:min(980px,100%);height:auto;margin-left:-1.6%}
+.fim .linha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
+.fim h2{max-width:13em}.fim .acoes{margin:0}
+@media(max-width:860px){.fim .linha{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fim faixa"><div class="w">
+<img class="marca" src="assets/logo-escuro.svg" alt="StorageCam" width="2034" height="456" loading="lazy">
+<div class="linha"><h2>O celular parado na gaveta pode gravar sua casa</h2>
+<div class="acoes"><a class="b b1" href="#passos">Ver os três passos</a><a class="b b2" href="https://github.com/wisleymoura/storagecam">Abrir no GitHub</a></div></div>
+</div></section>
+</main>
+
+<footer class="pe"><div class="w">
+<div class="linha"><img src="assets/simbolo.svg" alt="StorageCam" width="464" height="404" loading="lazy">
+<nav aria-label="Rodapé"><a href="privacidade.html">Política de Privacidade</a><a href="https://github.com/wisleymoura/storagecam">Projeto no GitHub</a><a href="https://github.com/wisleymoura/storagecam/issues">Tirar uma dúvida</a></nav></div>
+<p>Projeto independente, sem vínculo com a Intelbras ou o Google. Intelbras, Mibo, Google Drive e Android são marcas de seus donos. As telas desta página são ilustrativas.</p>
+</div></footer>
+
+<script>
+{
+const linha=document.getElementById('linha'),sobe=document.getElementById('sobe'),fica=document.getElementById('fica');
+const inicio=[12,13,41],extras=[26,52,4,33,47,19];
+let movimento=new Set(inicio);
+linha.append(...Array.from({length:60},()=>document.createElement('i')));
+const plural=n=>n+(n===1?' minuto ':' minutos ');
+const pinta=()=>{
+  const vai=new Set();
+  for(const m of movimento)for(const k of[m-1,m,m+1])if(k>=0&&k<60)vai.add(k);
+  [...linha.children].forEach((t,i)=>{t.className=movimento.has(i)?'mov':vai.has(i)?'vai':''});
+  sobe.textContent=plural(vai.size)+'no Drive';
+  fica.textContent=plural(60-vai.size)+'só no celular';
+};
+linha.addEventListener('click',e=>{
+  const r=linha.getBoundingClientRect(),m=Math.min(59,Math.max(0,Math.floor((e.clientX-r.left)/r.width*60)));
+  movimento.has(m)?movimento.delete(m):movimento.add(m);pinta();
+});
+document.getElementById('mais').addEventListener('click',()=>{const m=extras.find(x=>!movimento.has(x))??[...Array(60).keys()].find(x=>!movimento.has(x));if(m!==undefined)movimento.add(m);pinta()});
+document.getElementById('limpa').addEventListener('click',()=>{movimento=new Set(inicio);pinta()});
+pinta();
+for(const s of document.querySelectorAll('#perguntas summary'))s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>');
+}
+</script>
+</body>
+</html>
