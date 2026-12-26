@@ -166,7 +166,7 @@ img,svg{display:block;max-width:100%}
 </style>
 <section class="minutos faixa" id="como-funciona"><div class="w">
 <div class="cab"><h2>Só o que se mexe vai para o Drive</h2>
-<p class="lead">O celular grava o tempo todo, em arquivos de 1 minuto. Abaixo está uma hora de gravação, com um traço para cada minuto. Toque em qualquer um para simular um movimento.</p></div>
+<p class="lead">O celular grava o tempo todo, em arquivos de 1 minuto. Abaixo está uma hora de gravação, com um traço para cada minuto. Role a página e veja os movimentos aparecerem, ou toque em um traço para simular o seu.</p></div>
 <div class="hora">
 <div class="linha-h" id="linha" role="img" aria-label="Uma hora de gravação, um traço por minuto"></div>
 <div class="marcas"><span>3h00</span><span>3h30</span><span>4h00</span></div>
@@ -328,8 +328,9 @@ img,svg{display:block;max-width:100%}
 <script>
 {
 const linha=document.getElementById('linha'),sobe=document.getElementById('sobe'),fica=document.getElementById('fica');
-const inicio=[12,13,41],extras=[26,52,4,33,47,19];
-let movimento=new Set(inicio);
+const rolagem=[12,41,13,26,52,4,33,47],extras=[19,57,8,37,22,30];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+let movimento=new Set(),passo=0;
 linha.append(...Array.from({length:60},()=>document.createElement('i')));
 const plural=n=>n+(n===1?' minuto ':' minutos ');
 const pinta=()=>{
@@ -339,13 +340,26 @@ const pinta=()=>{
   sobe.textContent=plural(vai.size)+'no Drive';
   fica.textContent=plural(60-vai.size)+'só no celular';
 };
+// Quanto mais o gráfico sobe na tela, mais movimentos aparecem. Só mexe nos minutos da rolagem: o que a pessoa tocou fica.
+const alvo=()=>{const h=innerHeight,p=(h*.8-linha.getBoundingClientRect().top)/(h*.62);return calmo.matches?3:Math.max(0,Math.min(rolagem.length,Math.floor(p*rolagem.length+1)))};
+const rola=()=>{
+  const n=alvo();if(n===passo)return;
+  while(passo<n)movimento.add(rolagem[passo++]);
+  while(passo>n)movimento.delete(rolagem[--passo]);
+  avisa('off');pinta();
+};
+const avisa=v=>{sobe.ariaLive=fica.ariaLive=v};
+let pedido=0;
+const agenda=()=>{pedido||=requestAnimationFrame(()=>{pedido=0;rola()})};
+addEventListener('scroll',agenda,{passive:true});addEventListener('resize',agenda);
 linha.addEventListener('click',e=>{
+  avisa('polite');
   const r=linha.getBoundingClientRect(),m=Math.min(59,Math.max(0,Math.floor((e.clientX-r.left)/r.width*60)));
   movimento.has(m)?movimento.delete(m):movimento.add(m);pinta();
 });
-document.getElementById('mais').addEventListener('click',()=>{const m=extras.find(x=>!movimento.has(x))??[...Array(60).keys()].find(x=>!movimento.has(x));if(m!==undefined)movimento.add(m);pinta()});
-document.getElementById('limpa').addEventListener('click',()=>{movimento=new Set(inicio);pinta()});
-pinta();
+document.getElementById('mais').addEventListener('click',()=>{avisa('polite');const m=extras.find(x=>!movimento.has(x))??[...Array(60).keys()].find(x=>!movimento.has(x));if(m!==undefined)movimento.add(m);pinta()});
+document.getElementById('limpa').addEventListener('click',()=>{avisa('polite');movimento=new Set(rolagem.slice(0,passo));pinta()});
+pinta();rola();
 for(const s of document.querySelectorAll('#perguntas summary'))s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>');
 }
 </script>
