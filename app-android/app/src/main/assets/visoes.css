@@ -44,7 +44,7 @@ svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 .enq .sel .video::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) 33.3% 0/1px 100%,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) 66.6% 0/1px 100%,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) 0 33.3%/100% 1px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) 0 66.6%/100% 1px;background-repeat:no-repeat}
 .zoom{flex:1;display:flex;align-items:center;gap:10px}
 .zoom input{flex:1;height:44px;margin:0;accent-color:var(--agua);background:none;touch-action:none}
-.cam span{position:absolute;left:6px;bottom:5px;max-width:calc(100% - 12px);padding:2px 8px;border-radius:9px;background:rgba(2,18,26,.78);font-size:13px;line-height:18px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.cam span{position:absolute;left:6px;top:5px;max-width:calc(100% - 12px);padding:2px 8px;border-radius:9px;background:rgba(2,18,26,.78);font-size:13px;line-height:18px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
 @container(max-width:112px){.cam span{display:none}}
 .al{position:absolute;width:40px;height:40px;display:none;touch-action:none;z-index:2}
 .al::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--agua);box-shadow:0 0 0 3px var(--abismo)}
