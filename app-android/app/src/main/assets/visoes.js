@@ -6,7 +6,7 @@ const CAMERAS=DADOS.cameras,POR=new Map(CAMERAS.map(c=>[c.id,c]));
 const COL={p:24,l:48},MIN={p:4,l:6},ONDE='storagecam.visao';
 const $=q=>document.querySelector(q),app=$('#app'),quadro=$('#quadro'),mesa=$('#mesa'),barra=$('#barra'),pe=$('#pe'),veu=$('#veu'),foco=$('#foco'),aviso=$('#aviso');
 const el=(t,p={},...f)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(p))k==='on'?Object.entries(v).forEach(([a,b])=>e.addEventListener(a,b)):k in e&&k!=='list'?e[k]=v:e.setAttribute(k,v);e.append(...f);return e};
-const D={mais:'M12 5v14M5 12h14',menos:'M5 12h14',x:'M6 6l12 12M18 6L6 18',monta:'M4 5h9v7H4zM16 5h4v7h-4zM4 15h4v4H4zM11 15h9v4h-9z',cam:'M4 7h11v10H4zM15 11l5-3v8l-5-3',volta:'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2',lixo:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',cheia:'M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4',copia:'M9 9h11v11H9zM5 15H4V4h11v1',ant:'M15 5l-7 7 7 7',prox:'M9 5l7 7-7 7',casa:'M4 11.500 12 5l8 6.500V19a1 1 0 0 1-1 1h-4v-5.500H9V20H5a1 1 0 0 1-1-1z',pontos:'M5 12h.010M12 12h.010M19 12h.010',foca:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',som:'M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6',mudo:'M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4',ajuste:'M4 8h8M18 8h2M4 16h2M12 16h8M15 5.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5M9 13.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5',play:'M8 5l11 7-11 7z',pausa:'M8 5v14M16 5v14',antmov:'M18 6l-8 6 8 6zM7 6v12',proxmov:'M6 6l8 6-8 6zM17 6v12',relogio:'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4.500l3 2',video:'M3 6h18v12H3zM10 9.500v5l4.500-2.500z'};
+const D={salva:'M12 4v11M7 11l5 5 5-5M5 20h14',mais:'M12 5v14M5 12h14',menos:'M5 12h14',x:'M6 6l12 12M18 6L6 18',monta:'M4 5h9v7H4zM16 5h4v7h-4zM4 15h4v4H4zM11 15h9v4h-9z',cam:'M4 7h11v10H4zM15 11l5-3v8l-5-3',volta:'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2',lixo:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',cheia:'M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4',copia:'M9 9h11v11H9zM5 15H4V4h11v1',ant:'M15 5l-7 7 7 7',prox:'M9 5l7 7-7 7',casa:'M4 11.500 12 5l8 6.500V19a1 1 0 0 1-1 1h-4v-5.500H9V20H5a1 1 0 0 1-1-1z',pontos:'M5 12h.010M12 12h.010M19 12h.010',foca:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',som:'M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6',mudo:'M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4',ajuste:'M4 8h8M18 8h2M4 16h2M12 16h8M15 5.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5M9 13.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5',play:'M8 5l11 7-11 7z',pausa:'M8 5v14M16 5v14',antmov:'M18 6l-8 6 8 6zM7 6v12',proxmov:'M6 6l8 6-8 6zM17 6v12',relogio:'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4.500l3 2',video:'M3 6h18v12H3zM10 9.500v5l4.500-2.500z'};
 const ic=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',D[n]);if(n==='pontos')p.setAttribute('stroke-width','4');s.append(p);return s};
 const plural=n=>n+(n===1?' câmera':' câmeras');
 
@@ -152,12 +152,13 @@ const mostra=(L=lay())=>{
 };
 const barras=()=>{
   app.classList.toggle('edita',editando);
+  if(gravando?.cena){painelCena();return}
   if(!editando){
     cantos();
     const ab=el('div',{className:'abas'});ab.setAttribute('role','tablist');
     for(const v of S.v){const b=el('button',{textContent:v.nome,on:{click:()=>abre(v.id)}});b.setAttribute('role','tab');b.setAttribute('aria-selected',v.id===S.ativa);ab.append(b)}
     const m=el('button',{className:'ico',hidden:!!gravando,title:'Nova visão',on:{click:cria}},ic('mais'));m.setAttribute('aria-label','Criar nova visão');
-    barra.replaceChildren(ab,gravando?el('strong',{id:'agora'}):m);
+    barra.replaceChildren(ab,...(gravando?[el('strong',{id:'agora'}),el('button',{className:'txt vivo',textContent:'Salvar cena',on:{click:entraCena}})]:[m]));
     const at=ab.querySelector('[aria-selected=true]');if(at)ab.scrollLeft=at.offsetLeft-ab.offsetLeft-60;
     if(gravando){painel();return}
     const vai=(n,r,h)=>{const a=el('a',{className:'ico',href:h},ic(n));a.setAttribute('aria-label',r);return a};
@@ -198,6 +199,7 @@ const conclui=()=>{aviso.hidden=true;saiEnq();editando=false;sel=null;if(antes==
 let ignora=false;
 addEventListener('popstate',()=>{if(ignora){ignora=false;return}
   if(!foco.hidden){fechaTela();return}
+  if(gravando?.cena&&!passo){saiCena();return}
   if(gravando&&!passo){saiGrav();return}
   if(!editando){passo=false;some();return}
   if(!veu.hidden){fecha();history.pushState({},'');return}
@@ -317,15 +319,15 @@ addEventListener('pointerup',e=>{
   if(!dedos.delete(e.pointerId))return;clearTimeout(espera);if(enq)return;
   if(g){larga(true);return}
   const t=toque;toque=null;if(!t)return;const dx=e.clientX-t.x,dy=e.clientY-t.y;
-  if(Math.hypot(dx,dy)<8){if(editando){const n=performance.now();if(t.c!==null&&dupla.c===t.c&&n-dupla.t<340){dupla.c=null;entraEnq(t.c);return}dupla={c:t.c,t:n};sel=t.c;mostra();ferramentas()}else if(t.c!==null)amplia(t.c)}
-  else if(!editando&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const p=S.v.findIndex(v=>v.id===S.ativa)+(dx<0?1:-1);if(S.v[p])abre(S.v[p].id)}
+  if(Math.hypot(dx,dy)<8){if(editando){const n=performance.now();if(t.c!==null&&dupla.c===t.c&&n-dupla.t<340){dupla.c=null;entraEnq(t.c);return}dupla={c:t.c,t:n};sel=t.c;mostra();ferramentas()}else if(t.c!==null)gravando?.cena?querCam(t.c):amplia(t.c)}
+  else if(!editando&&!gravando?.cena&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const p=S.v.findIndex(v=>v.id===S.ativa)+(dx<0?1:-1);if(S.v[p])abre(S.v[p].id)}
 });
 addEventListener('pointercancel',e=>{dedos.delete(e.pointerId);clearTimeout(espera);toque=null;larga(false)});
 mesa.addEventListener('touchmove',e=>{if(g||enq)e.preventDefault()},{passive:false});
 mesa.addEventListener('contextmenu',e=>e.preventDefault());
 mesa.addEventListener('keydown',e=>{
   const p=e.target.closest('.cam');if(!p)return;const c=p.dataset.c;
-  if(!editando){if(e.key==='Enter'||e.key===' '){e.preventDefault();amplia(c)}return}
+  if(!editando){if(e.key==='Enter'||e.key===' '){e.preventDefault();gravando?.cena?querCam(c):amplia(c)}return}
   const s={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],i=lay().find(i=>i.c===c);
   if(enq){if(s)aproxima(1,0,0,-s[0]*16,-s[1]*16);else if('+='.includes(e.key))aproxima(1.15,(i.w*cw-4)/2,(i.h*ch-2)/2,0,0);else if(e.key==='-')aproxima(1/1.15,(i.w*cw-4)/2,(i.h*ch-2)/2,0,0);else if(e.key==='Enter')saiEnq();else return;e.preventDefault();return}
   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(sel===c)entraEnq(c);else{sel=c;mostra();ferramentas()}return}
@@ -406,7 +408,7 @@ const tique=()=>{const G=gravando;if(!G||document.hidden)return;const agora=perf
     if(perto){tem=true;continue}
     g.falta||=agora;if(agora-g.falta<10000)falta=true;else estado(p,'Carregando')}
   if(G.tocando){
-    if(!falta){G.T+=dt*G.vel;
+    if(!falta){G.T+=dt*G.vel;if(G.cena&&G.T>=G.cena.b){toca(false);pula(G.cena.a);return}
       const f=fimDeTudo();if(f&&G.T>=f-300){if(textoDia(f)===textoDia(Date.now()+G.atraso)&&!G.refaz){G.refaz=true;buscaDia(f,true).finally(()=>{G.refaz=false;if(gravando===G&&G.T>=fimDeTudo()-300){toca(false);avisa('Você chegou ao fim das gravações')}})}G.T=f-300}
       else if(!tem&&!naTela().some(id=>trechoEm(id,G.T))){const n=Math.min(...naTela().map(id=>lista(id).find(x=>x.ini>G.T)?.ini??Infinity));if(n<Infinity)pula(n)}}
   }
@@ -420,7 +422,7 @@ const movimentos=()=>{const r=[];for(const id of naTela()){let f=-1;for(const x 
 const outroMov=d=>{const T=gravando.T,m=movimentos(),x=d>0?m.find(i=>i>T+1000):m.filter(i=>i<T-3000).at(-1);if(x===undefined)avisa(d>0?'Não há movimento depois deste ponto':'Não há movimento antes deste ponto');else pula(x)};
 /* linha do tempo: a hora fica parada no meio e a linha corre por baixo */
 const LARG=30*MIN1;
-const pintaLinha=()=>{const G=gravando,c=$('#linha');if(!G||!c)return;const w=c.clientWidth,h=c.clientHeight,z=Math.min(2,devicePixelRatio);if(!w)return;if(c.width!==Math.round(w*z)){c.width=Math.round(w*z);c.height=Math.round(h*z)}
+const pintaLinha=()=>{if(gravando?.cena){pintaCena();return}const G=gravando,c=$('#linha');if(!G||!c)return;const w=c.clientWidth,h=c.clientHeight,z=Math.min(2,devicePixelRatio);if(!w)return;if(c.width!==Math.round(w*z)){c.width=Math.round(w*z);c.height=Math.round(h*z)}
   const k=c.getContext('2d');k.setTransform(z,0,0,z,0,0);k.clearRect(0,0,w,h);const a=G.T-LARG/2,X=t=>(t-a)/LARG*w,y=8,al=h-30;
   k.fillStyle='#062630';k.fillRect(0,y,w,al);const ids=naTela();
   for(const mov of[0,1]){k.fillStyle=mov?'#8FE6DA':'#1E6475';for(const id of ids)for(const x of lista(id))if(x.mov===mov&&x.fim>a&&x.ini<a+LARG){const l=X(x.ini);k.fillRect(l,y,X(x.fim)-l+.5,al)}}
@@ -442,6 +444,60 @@ const painel=()=>{const G=gravando;
   const play=bt(G.tocando?'pausa':'play',G.tocando?'Pausar':'Reproduzir',()=>toca(!gravando.tocando),'ico');play.id='tocar';
   pe.replaceChildren(el('div',{className:'quando'},el('button',{className:'txt vivo',textContent:'Ao vivo',on:{click:()=>history.back()}}),dia,hora),linha,
     el('div',{className:'toque'},bt('antmov','Movimento anterior',()=>outroMov(-1),'ico'),dez('-10','Voltar 10 segundos',-10000),play,dez('+10','Avançar 10 segundos',10000),bt('proxmov','Próximo movimento',()=>outroMov(1),'ico'),vel));pintaLinha()};
+
+/* ---------- salvar uma cena: o começo e o fim são puxados na linha; as câmeras são marcadas na própria tela ---------- */
+const CENA=10*MIN1,noApp=!!window.Celular;
+const tempo=ms=>{const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':'')};
+const seg=t=>Math.floor(t/1000)*1000;
+const entraCena=()=>{const G=gravando;if(!G||G.cena)return;const f=fimDeTudo();if(!f||!naTela().some(id=>trechoEm(id,Math.min(G.T,f-1)))){avisa('Não há gravação neste ponto. Escolha outro momento');return}
+  toca(false);G.vel=1;const a=seg(Math.min(G.T,f-15000)-5000),b=Math.min(seg(f),a+20000),mexe=naTela().filter(id=>trechoEm(id,G.T)?.mov);
+  /* já vem marcada a câmera que viu o movimento; sem movimento, vêm todas */
+  G.cena={a,b,cams:new Set(mexe.length?mexe:naTela().filter(id=>trechoEm(id,Math.min(G.T,f-1)))),salvando:false};enquadraCena();history.pushState({},'');app.classList.add('cena');barras();marcaCams();pula(a)};
+const saiCena=()=>{if(!gravando?.cena)return;toca(false);gravando.cena=null;app.classList.remove('cena');for(const e of pecas.values()){e.classList.remove('quer');e.removeAttribute('aria-pressed')}barras()};
+/* a janela da linha acompanha o tamanho da cena, para as alças ficarem sempre fáceis de pegar */
+const enquadraCena=()=>{const c=gravando.cena,l=Math.max(30000,(c.b-c.a)*2.2);c.larg=l;c.ini=(c.a+c.b)/2-l/2};
+const marcaCams=()=>{const c=gravando.cena;for(const[k,e]of pecas){const q=c.cams.has(parseInt(k));e.classList.toggle('quer',q);e.setAttribute('aria-pressed',q)}
+  const n=c.cams.size,b=$('#salvaCena'),t=$('#todasCena');if(b&&!c.salvando){b.disabled=!n;b.textContent=!n?'Escolha uma câmera':(noApp?'Salvar ':'Baixar ')+n+(n===1?' vídeo':' vídeos')}if(t)t.textContent=n===naTela().length?'Limpar':'Todas'};
+const querCam=k=>{const c=gravando.cena,id=parseInt(k);if(c.salvando)return;c.cams.has(id)?c.cams.delete(id):c.cams.add(id);marcaCams()};
+const pintaCena=()=>{const G=gravando,q=G.cena,c=$('#corte');if(!c)return;const w=c.clientWidth,h=c.clientHeight,z=Math.min(2,devicePixelRatio);if(!w)return;if(c.width!==Math.round(w*z)){c.width=Math.round(w*z);c.height=Math.round(h*z)}
+  const k=c.getContext('2d'),X=t=>(t-q.ini)/q.larg*w,y=6,al=h-28,xa=X(q.a),xb=X(q.b);k.setTransform(z,0,0,z,0,0);k.clearRect(0,0,w,h);k.fillStyle='#062630';k.fillRect(0,y,w,al);
+  for(const mov of[0,1]){k.fillStyle=mov?'#8FE6DA':'#1E6475';for(const id of naTela())for(const x of lista(id))if(x.mov===mov&&x.fim>q.ini&&x.ini<q.ini+q.larg){const l=X(x.ini);k.fillRect(l,y,X(x.fim)-l+.5,al)}}
+  k.fillStyle='rgba(2,18,26,.72)';k.fillRect(0,y,Math.max(0,xa),al);k.fillRect(xb,y,Math.max(0,w-xb),al);
+  k.strokeStyle='#F1F7F7';k.lineWidth=3;k.strokeRect(xa,y+1.5,xb-xa,al-3);
+  for(const x of[xa,xb]){k.fillStyle='#F1F7F7';k.beginPath();k.roundRect(x-8,y,16,al,6);k.fill();k.fillStyle='#06303B';k.fillRect(x-1,y+al/2-8,2,16)}
+  if(G.T>q.a+200&&G.T<q.b-200){k.fillStyle='#F1F7F7';k.fillRect(X(G.T)-1,y-4,2,al+8)}
+  const passo=[5,10,15,30,60,120,300].find(s=>s*1000/q.larg*w>=70)??600;k.fillStyle='#B5D6D8';k.font='500 12px Figtree,sans-serif';k.textAlign='center';
+  for(let t=Math.ceil(q.ini/passo/1000)*passo*1000;t<q.ini+q.larg;t+=passo*1000)if(X(t)>28&&X(t)<w-28)k.fillText(textoHora(t),X(t),h-5);
+  const d=$('#dura'),i=$('#entre');if(d)d.textContent=tempo(q.b-q.a);if(i)i.textContent=textoHora(q.a)+' a '+textoHora(q.b);c.setAttribute('aria-valuetext','de '+textoHora(q.a)+' a '+textoHora(q.b))};
+const painelCena=()=>{const G=gravando,q=G.cena;
+  barra.replaceChildren(el('strong',{className:'titulo'},'Salvar cena',el('small',{textContent:'Toque nas câmeras que você quer'})),el('button',{className:'txt',id:'todasCena',on:{click:()=>{if(q.salvando)return;const t=naTela();q.cams=q.cams.size===t.length?new Set():new Set(t);marcaCams()}}}));
+  const linha=el('canvas',{id:'corte',tabIndex:0});linha.setAttribute('role','slider');linha.setAttribute('aria-label','Começo e fim da cena');let p=null;
+  const muda=(qual,t)=>{const f=seg(fimDeTudo());t=seg(t+500);
+    if(qual==='tudo'){const l=q.b-q.a;q.a=Math.min(t,f-l);q.b=q.a+l}
+    else if(qual==='a')q.a=Math.max(q.b-CENA,Math.min(q.b-2000,t));else q.b=Math.min(f,q.a+CENA,Math.max(q.a+2000,t));
+    /* a imagem acompanha a alça enquanto o vídeo daquele ponto já está carregado */
+    const v=qual==='b'?q.b-300:q.a,s=(v-G.O)/1000;if(naTela().every(id=>!trechoEm(id,v)||dentro(player(id).v,s)))G.T=v;pintaCena();return v};
+  linha.addEventListener('pointerdown',e=>{if(q.salvando)return;try{linha.setPointerCapture(e.pointerId)}catch{}toca(false);const r=linha.getBoundingClientRect(),x=e.clientX-r.left,X=t=>(t-q.ini)/q.larg*r.width,da=Math.abs(x-X(q.a)),db=Math.abs(x-X(q.b)),perto=Math.min(da,db)<28;
+    const qual=!perto&&x>X(q.a)&&x<X(q.b)?'tudo':da<db?'a':'b';p={qual,x:e.clientX,t:qual==='b'?q.b:q.a,larg:r.width,v:null}});
+  linha.addEventListener('pointermove',e=>{if(p)p.v=muda(p.qual,p.t+(e.clientX-p.x)/p.larg*q.larg)});
+  const solta=()=>{if(!p)return;const v=p.v;p=null;enquadraCena();if(v!==null)pula(v);else pintaCena()};linha.addEventListener('pointerup',solta);linha.addEventListener('pointercancel',solta);
+  linha.addEventListener('keydown',e=>{const d={ArrowLeft:-1000,ArrowRight:1000}[e.key];if(!d||q.salvando)return;e.preventDefault();const v=e.shiftKey?muda('a',q.a+d):muda('b',q.b+d);enquadraCena();pula(v)});
+  const play=bt('play','Ver a cena',()=>{if(gravando.tocando){toca(false);return}if(G.T<q.a||G.T>q.b-1000)pula(q.a);toca(true)},'ico');play.id='tocar';
+  pe.replaceChildren(el('div',{className:'quando'},el('button',{className:'txt vivo',textContent:'Cancelar',on:{click:()=>{if(!q.salvando)history.back()}}}),el('strong',{className:'dura'},el('span',{id:'dura'}),el('small',{id:'entre'}))),linha,
+    el('div',{className:'toque'},play,el('button',{className:'txt ok',id:'salvaCena',on:{click:guardaCena}})));marcaCams();pintaCena()};
+const guardaCena=async()=>{const G=gravando,q=G?.cena;if(!q||q.salvando||!q.cams.size)return;if(noApp&&!Celular.galeria()){avisa('Permita o acesso à galeria e toque em Salvar de novo');return}
+  toca(false);q.salvando=true;const b=$('#salvaCena'),ids=[...q.cams],de=Math.round(q.a),ate=Math.round(q.b),erros=[];let certos=0,uri='';b.disabled=true;
+  for(const[i,id]of ids.entries()){b.textContent=(noApp?'Salvando ':'Baixando ')+(i+1)+' de '+ids.length;
+    try{
+      const r=noApp?await fetch('/cena',{method:'POST',body:new URLSearchParams({csrf:DADOS.csrf,cam:id,de,ate})}):await fetch('/cena/'+id+'?de='+de+'&ate='+ate,{cache:'no-store'});
+      if(r.status===401){location.href='/entrar';return}
+      if(!r.ok)throw new Error((await r.json().catch(()=>({}))).erro||'');
+      if(noApp)uri=(await r.json()).uri;else{const u=URL.createObjectURL(await r.blob()),a=el('a',{href:u,download:/filename="([^"]+)"/.exec(r.headers.get('Content-Disposition')??'')?.[1]??'cena.mp4'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+      certos++;
+    }catch(e){erros.push(e instanceof TypeError||!e.message?'Não consegui salvar a câmera '+POR.get(id).nome+'. Tente de novo':e.message)}}
+  q.salvando=false;const feito=certos+(certos===1?' vídeo ':' vídeos ')+(noApp?(certos===1?'salvo':'salvos')+' na galeria':(certos===1?'baixado':'baixados'));
+  if(gravando===G&&G.cena===q){if(erros.length)marcaCams();else history.back()}
+  avisa(erros.length?(certos?feito+'. ':'')+erros[0]:feito,uri.startsWith('content:')&&!erros.length?()=>Celular.ver(uri):null,'Ver')};
 
 /* limpa das visões o que saiu do cadastro */
 for(const v of S.v){v.L??={};v.R??={};const cs=(v.cams??[]).map(String).filter(cam);if(v.auto){v.cams=todas();v.L={}}else if(cs.length!==v.cams?.length)ajusta(v,cs);else ajusta(v,v.cams)}

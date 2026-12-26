@@ -123,3 +123,17 @@ a.ico{color:inherit;text-decoration:none}.pe a.ico{width:52px;height:52px;border
 .deitado.grava .pe{position:static;height:auto;flex-direction:row;align-items:center;padding:6px 12px;z-index:auto}
 .deitado.grava #linha{flex:1;width:auto;min-width:80px;height:48px}
 .deitado.grava #tocar{width:46px;height:46px}
+/* salvar cena */
+#corte{width:100%;height:72px;touch-action:none;cursor:ew-resize;border-radius:8px}
+.titulo{flex:1;font-size:19px;line-height:1.2;font-weight:600}
+.titulo small,.dura small{display:block;font-weight:400;font-size:14px;color:var(--suave)}
+.dura{flex:1;text-align:right;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums;padding-right:4px}
+#todasCena{color:var(--agua)}
+#salvaCena{flex:1;min-height:52px;border-radius:26px}
+#salvaCena:disabled{background:var(--placa);color:#9CC0C4;cursor:default}
+.cena .cam .video{opacity:.42}
+.cena .cam.quer .video{opacity:1;box-shadow:0 0 0 3px var(--agua)}
+.cena .cam.quer{z-index:4}
+.cena .cam.quer .video::after{content:"";position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--agua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306303B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.500 3.500L17 9'/%3E%3C/svg%3E")}
+.deitado.cena #corte{flex:1;width:auto;min-width:120px;height:48px}
+.deitado.cena #salvaCena{flex:none;min-height:44px}

@@ -13,6 +13,7 @@ a câmera, o vídeo já está fora dela.
 - Grava todas as câmeras o tempo todo, inclusive com a tela bloqueada, e volta sozinho se o celular reiniciar.
 - Envia para o Google Drive só os minutos com movimento ou barulho alto. O resto fica até 24 horas no celular.
 - Mostra as câmeras ao vivo, em telas que você monta, e reproduz as gravações de todas elas ao mesmo tempo.
+- Salva na galeria do celular uma cena de até 10 minutos, de uma ou de várias câmeras.
 - Abre no navegador de qualquer aparelho do mesmo Wi-Fi, com usuário e senha.
 - Encontra a câmera de novo quando o IP dela muda.
 

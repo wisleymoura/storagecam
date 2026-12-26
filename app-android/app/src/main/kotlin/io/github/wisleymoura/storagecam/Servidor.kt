@@ -243,7 +243,7 @@ object Servidor {
         if (Conta.ler() == null) return html(Telas.criar(p.local))
         if (s == null) return when {
             p.rota.startsWith("/ao-vivo/") && p.rota.count { it == '/' } > 2 -> html("", 401)
-            p.rota == "/fluxo" || p.rota == "/gravacoes" || p.rota.startsWith("/foto/") || p.rota.startsWith("/trecho/") -> html("", 401)
+            p.rota == "/fluxo" || p.rota == "/gravacoes" || p.rota.startsWith("/foto/") || p.rota.startsWith("/trecho/") || p.rota.startsWith("/cena/") -> html("", 401)
             p.rota == "/entrar" -> html(Telas.entrar())
             else -> ir("/entrar")
         }
@@ -260,6 +260,18 @@ object Servidor {
         Regex("/trecho/(\\d{1,9})/(\\d{4}-\\d\\d-\\d\\d_\\d\\d-\\d\\d-\\d\\d)").matchEntire(p.rota)?.let { m ->
             val manda = Acervo.trecho(m.groupValues[1].toInt(), m.groupValues[2], p.q["de"]?.toDoubleOrNull() ?: 0.0) ?: return html("", 404)
             return Resposta(200, "video/mp4", ByteArray(0), fluxo = manda)
+        }
+        // Em outro aparelho, a cena é baixada ali. No app, vai para a galeria (POST /cena).
+        Regex("/cena/(\\d{1,9})").matchEntire(p.rota)?.let { m ->
+            return try {
+                Cena.montar(m.groupValues[1].toInt(), p.q["de"]?.toLongOrNull() ?: 0, p.q["ate"]?.toLongOrNull() ?: 0) { f, nome ->
+                    // Sai da pasta temporária e é apagado assim que termina de ser enviado.
+                    val copia = java.io.File.createTempFile("cena", ".mp4", Dados.ctx.cacheDir).also { f.copyTo(it, overwrite = true) }
+                    Resposta(200, "video/mp4", ByteArray(0), listOf("Content-Disposition" to "attachment; filename=\"$nome\"")) { s ->
+                        try { copia.inputStream().use { it.copyTo(s, 65536) } } finally { copia.delete() }
+                    }
+                }
+            } catch (x: Aviso) { json(JSONObject().put("erro", x.message), 409) }
         }
         if (p.rota == "/fluxo") {
             val pedidas = (p.q["c"] ?: "").split(',').take(32).mapNotNull { x ->
@@ -307,7 +319,7 @@ object Servidor {
             false -> html(Telas.entrar(c("usuario"), "Usuário ou senha incorretos."), 401)
             true -> ir("/", Conta.abrir().second)
         }
-        val s = Conta.sessao(p.campos["cookie"]) ?: return if (p.rota in listOf("/camera/testar", "/camera/procurar", "/ao-vivo", "/visoes")) json(JSONObject(), 401) else ir("/entrar")
+        val s = Conta.sessao(p.campos["cookie"]) ?: return if (p.rota in listOf("/camera/testar", "/camera/procurar", "/ao-vivo", "/visoes", "/cena")) json(JSONObject(), 401) else ir("/entrar")
         if (!MessageDigest.isEqual(c("csrf").toByteArray(), s.csrf.toByteArray())) return html("Sessão inválida. Volte e recarregue a página.", 403)
         when (p.rota) {
             "/camera/testar" -> {
@@ -320,6 +332,12 @@ object Servidor {
                 json(JSONObject())
             } catch (x: Aviso) { json(JSONObject().put("erro", x.message), 409) }
             "/visoes" -> return if (guardarVisoes(c("dados"))) json(JSONObject()) else json(JSONObject().put("erro", "Visões inválidas."), 400)
+            "/cena" -> return try {
+                if (!p.noApp) throw Aviso("A galeria só recebe cenas salvas dentro do app.")
+                val uri = Cena.montar(c("cam").toIntOrNull() ?: 0, c("de").toLongOrNull() ?: 0, c("ate").toLongOrNull() ?: 0, Cena::galeria)
+                Dados.log("cena salva na galeria")
+                json(JSONObject().put("uri", uri.toString()))
+            } catch (x: Aviso) { json(JSONObject().put("erro", x.message), 409) }
             "/sair" -> { Conta.sair(s); return ir("/entrar") }
         }
         var destino = "/config"

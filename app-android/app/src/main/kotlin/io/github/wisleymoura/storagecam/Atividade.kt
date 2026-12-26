@@ -186,6 +186,24 @@ class Atividade : Activity() {
     }
 
     private inner class Celular {
+        /** Até o Android 9, salvar na galeria pede permissão. Devolve false enquanto a pessoa não permitir. */
+        @JavascriptInterface
+        fun galeria(): Boolean {
+            if (Build.VERSION.SDK_INT >= 29 || checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) return true
+            runOnUiThread { requestPermissions(arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), 3) }
+            return false
+        }
+
+        /** Abre na galeria a cena recém-salva. */
+        @JavascriptInterface
+        fun ver(uri: String) {
+            val u = Uri.parse(uri)
+            if (u.scheme != "content" || u.authority != "media") return
+            runOnUiThread {
+                try { startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(u, "video/mp4").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) } catch (_: ActivityNotFoundException) { }
+            }
+        }
+
         /** Na montagem de visões, puxar um canto perto da borda não pode virar o gesto Voltar. */
         @JavascriptInterface
         fun cantos(cima: Float, baixo: Float) {
