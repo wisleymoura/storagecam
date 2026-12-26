@@ -1,3 +1,6 @@
 google_app.json
+*.keystore
+*.properties.local
+local.properties
 __pycache__/
 .DS_Store

@@ -1,0 +1,151 @@
+/* Identidade do site do StorageCam. Todos os valores visuais ficam aqui. Espaços: múltiplos de 4px.
+   O fundo é um degradê parado, então os cartões não precisam de desfoque: ele só existe onde
+   algo passa por trás (barra de navegação e cartão de entrada, sobre o símbolo). */
+@font-face{font-family:Figtree;src:url(/figtree.woff2) format("woff2");font-weight:300 900;font-display:fallback}
+:root{color-scheme:light dark;
+--texto:#06303b;--apoio:#35606b;--acao:#0f5263;--ok:#0f6172;--erro:#9c2a17;
+--botao:#8fe6da;--botao-texto:#06303b;--botao-borda:rgba(6,48,59,.16);--contorno-botao:rgba(6,48,59,.42);
+--fundo:linear-gradient(160deg,#f1f7f7 24%,#cfe9e9 72%,#a9dcdc);--papel:#f1f7f7;
+--vidro:rgba(255,255,255,.62);--vidro-barra:rgba(244,251,251,.78);--vidro-solido:#f7fbfb;
+--brilho:#fff;--contorno:rgba(15,82,99,.13);--linha:rgba(6,48,59,.15);
+--campo:rgba(255,255,255,.86);--campo-borda:#5d838b;--toque:rgba(63,190,184,.26);--erro-fundo:#fde4dc;--ok-fundo:#d3f3ee;
+--sombra:0 1px 2px rgba(6,48,59,.06),0 16px 40px rgba(6,48,59,.10);--sombra-barra:0 2px 6px rgba(6,48,59,.10),0 14px 36px rgba(6,48,59,.22);
+--s1:#7fe0d2;--s2:#2fa2b0;--s3:#0f6172;--s4:#4db6c4;--s5:#156e82;--s6:#07323e;
+--desfoque:blur(26px) saturate(150%);
+--e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:20px;--e6:24px;--e8:32px;--e10:40px;
+--t-aba:.8125rem;--t-detalhe:.875rem;--t-pequeno:.9375rem;--t-base:1.0625rem;--t-secao:1.375rem;--t-situacao:1.625rem;--t-titulo:2.125rem;
+--r-bloco:32px;--r-grupo:26px;--r-campo:14px;--r-foto:18px;--r-capsula:26px;--alvo:48px;--barra:64px}
+@media (prefers-color-scheme:dark){:root{
+--texto:#f1f7f7;--apoio:#b5d6d8;--acao:#8fe6da;--ok:#8fe6da;--erro:#ffb9a8;
+--botao-borda:transparent;--contorno-botao:rgba(201,255,243,.42);
+--fundo:linear-gradient(160deg,#041c25 30%,#0c4757 80%,#0f5263);--papel:#041c25;
+--vidro:rgba(5,44,56,.62);--vidro-barra:rgba(5,40,51,.74);--vidro-solido:#062630;
+--brilho:rgba(255,255,255,.5);--contorno:rgba(201,255,243,.22);--linha:rgba(201,255,243,.18);
+--campo:rgba(2,20,27,.55);--campo-borda:#6f9ba2;--toque:rgba(143,230,218,.18);--erro-fundo:#54271f;--ok-fundo:#0f5263;
+--sombra:0 24px 56px rgba(1,14,19,.38);--sombra-barra:0 14px 40px rgba(1,14,19,.6);
+--s1:#c9f7e9;--s2:#63cbcb;--s3:#1f8596;--s4:#7fd3da;--s5:#237f92;--s6:#0b4250}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--papel);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--texto);font:400 var(--t-base)/1.45 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fundo)}
+.faixa{max-width:600px;margin:0 auto;padding:0 calc(var(--e4) + env(safe-area-inset-right)) 0 calc(var(--e4) + env(safe-area-inset-left))}
+.vidro,nav{border-radius:var(--r-bloco);background:var(--vidro);box-shadow:inset 0 1.5px 0 var(--brilho),inset 0 0 0 1px var(--contorno),var(--sombra)}
+header{padding-top:var(--cima,env(safe-area-inset-top))}
+.marca{display:flex;align-items:center;min-height:68px}
+/* O desenho tem uma folga à esquerda; a margem alinha o símbolo com os cartões. */
+.marca svg{display:block;width:176px;height:auto;margin-left:-5px;fill:currentColor}
+.s1{stop-color:var(--s1)}.s2{stop-color:var(--s2)}.s3{stop-color:var(--s3)}.s4{stop-color:var(--s4)}.s5{stop-color:var(--s5)}.s6{stop-color:var(--s6)}
+/* Sem sessão: símbolo grande atrás do cartão, como na abertura do site. */
+.capa{display:block;width:292px;max-width:86%;height:auto;margin:0 auto -92px -8px}
+.capa+.estreito{position:relative;-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque)}
+@media (max-height:480px){.capa{display:none}}
+nav{position:fixed;z-index:3;left:50%;bottom:calc(var(--e4) + var(--baixo,env(safe-area-inset-bottom)));transform:translateX(-50%);display:flex;gap:var(--e1);padding:6px;background:var(--vidro-barra);box-shadow:inset 0 1.5px 0 var(--brilho),inset 0 0 0 1px var(--contorno),var(--sombra-barra);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:min(124px,28vw);min-height:calc(var(--barra) - 12px);border-radius:var(--r-capsula);color:var(--apoio);font-size:var(--t-aba);line-height:1.2;font-weight:600;text-decoration:none}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{background:var(--toque);color:var(--texto)}
+nav a[aria-current] svg{color:var(--acao)}
+/* Com o teclado aberto, a barra cobriria o campo que está sendo preenchido. */
+@media (max-width:700px){body:has(input:focus) nav{display:none}}
+main.faixa{padding-top:var(--e1);padding-bottom:calc(var(--barra) + var(--e10) + var(--e4) + var(--baixo,env(safe-area-inset-bottom)))}
+.estreito{max-width:420px;margin:0 auto}
+h1,h2{font-weight:600;text-wrap:balance}
+h1{font-size:var(--t-titulo);line-height:1.08;letter-spacing:-.03em;margin:0 0 var(--e5)}
+h2{font-size:var(--t-secao);line-height:1.2;letter-spacing:-.02em;margin:0 0 var(--e3)}
+p{margin:0 0 var(--e4);text-wrap:pretty}
+a{color:var(--acao);text-underline-offset:.2em;text-decoration-thickness:1px}
+small{display:block;font-size:var(--t-pequeno);line-height:1.4;color:var(--apoio)}
+section{margin-top:var(--e10);scroll-margin-top:var(--e4)}
+h1+section{margin-top:0}
+.vidro{padding:var(--e5)}
+/* Início: tudo em um cartão só, separado por linhas. */
+#situacao{padding-top:var(--e6);margin-bottom:var(--e4)}
+#situacao h1{font-size:var(--t-situacao);margin-bottom:var(--e4)}
+#situacao h2{padding-top:var(--e5);border-top:1px solid var(--linha)}
+#situacao>p:last-child{margin-bottom:0}
+.situacao.erro{color:var(--erro)}
+.lista,dl{list-style:none;margin:0;padding:0}
+dl{margin-bottom:var(--e5)}
+.lista li,dl div{display:flex;justify-content:space-between;align-items:center;gap:var(--e4);min-height:var(--alvo);padding:var(--e2) 0;border-top:1px solid var(--linha)}
+dl div:first-child{border:0}
+.lista strong,summary strong{font-weight:600;overflow-wrap:anywhere}
+/* Lente da logo, reaproveitada do cabeçalho com <use>. Apagada quando a câmera não está gravando. */
+.lente{flex:none;display:block;width:48px;height:48px}
+#sc-reflexo{opacity:var(--reflexo,1)}
+.lente.apagada{--reflexo:.25;filter:grayscale(.9);opacity:.6}
+/* Linha de câmera: lente, nome em cima, estado e IP embaixo. */
+.lista a{display:flex;flex:1;align-items:center;gap:10px;min-height:var(--alvo);color:inherit;text-decoration:none}
+.lista a>span{flex:1}
+.lista a strong{line-height:1.3}
+.detalhe{display:flex;flex-wrap:wrap;column-gap:6px;font-size:var(--t-detalhe);line-height:1.4}
+.detalhe small{font-size:inherit;font-variant-numeric:tabular-nums}
+.lista a::after,.voltar::before,summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--apoio);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.lista a::after{margin:0 3px 0 -4px}
+.lista a:active{opacity:.75}
+.dica{font-size:var(--t-detalhe);color:var(--apoio)}
+.lista+.dica{margin:var(--e1) 0 var(--e5)}
+.voltar{display:inline-flex;align-items:center;gap:var(--e2);min-height:var(--alvo);font-weight:600;text-decoration:none}
+.voltar::before{margin-left:3px;border-color:currentColor;transform:rotate(-135deg)}
+p:has(>.voltar){margin:0}
+.tela{padding:var(--e2);margin-bottom:var(--e4);border-radius:var(--r-grupo)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#02141b;border-radius:var(--r-foto)}
+#video-de-novo{width:100%;margin-bottom:var(--e4)}
+.lista button{flex:none}
+.procurar{margin-top:var(--e4)}.procurar>button{width:100%}
+#achadas{margin:var(--e3) 0}
+dt{color:var(--apoio)}
+dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+dd a{display:inline-flex;align-items:center;justify-content:flex-end;min-width:var(--alvo);min-height:var(--alvo);margin:calc(-1*var(--e2)) 0}
+.estado{font-weight:600;white-space:nowrap}
+.estado::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:currentColor}
+.estado.ok{color:var(--ok)}.estado.erro{color:var(--erro)}.estado.parado{color:var(--apoio)}
+.estado.erro::before{border-radius:2px}
+.estado.parado::before{background:none;border:2px solid currentColor}
+.campo{margin-bottom:var(--e5)}
+label{display:block;font-size:var(--t-pequeno);font-weight:600;margin-bottom:6px}
+input,select{width:100%;min-height:52px;padding:var(--e2) 14px;font:inherit;color:inherit;background-color:var(--campo);border:1px solid var(--campo-borda);border-radius:var(--r-campo);-webkit-appearance:none;appearance:none}
+select{padding-right:var(--e10);text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:right 21px center,right 16px center;background-size:5px 5px;background-repeat:no-repeat}
+option{color:var(--texto);background:var(--vidro-solido)}
+.campo small{margin-top:6px}
+button,.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:var(--e2) var(--e5);font:inherit;font-weight:600;line-height:1.2;color:var(--texto);background:none;border:0;box-shadow:inset 0 0 0 1.5px var(--contorno-botao);border-radius:var(--r-capsula);cursor:pointer;text-decoration:none;transition:transform .16s ease-out,opacity .16s ease-out}
+button:active,.botao:active,nav a:active,summary:active{opacity:.75}
+button:active,.botao:active{transform:scale(.98)}
+@media (hover:hover){button:hover,.botao:hover{opacity:.88}}
+.principal,#situacao>form button{color:var(--botao-texto);background:var(--botao);box-shadow:inset 0 0 0 1px var(--botao-borda)}
+.perigo{color:var(--erro);box-shadow:inset 0 0 0 1.5px currentColor}
+button:disabled{opacity:.6;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--acao);outline-offset:3px}
+summary:focus-visible,.lista a:focus-visible,.voltar:focus-visible{outline-offset:4px;border-radius:var(--r-campo)}
+.acoes{display:flex;flex-wrap:wrap;gap:var(--e3)}
+.acoes>button{flex:1 1 auto}
+.estreito button,.estreito .botao,.vidro form>button,#situacao .botao{width:100%}
+form+form{margin-top:var(--e3)}
+/* Lista de itens que abrem: um cartão, uma linha por item. */
+.grupo{padding:0 var(--e5);border-radius:var(--r-grupo)}
+.grupo>details+details{border-top:1px solid var(--linha)}
+details{scroll-margin-top:var(--e4)}
+details[open]{padding-bottom:var(--e5)}
+section>details.vidro{padding:0 var(--e5);margin-top:var(--e4);border-radius:var(--r-grupo)}
+section>details.vidro[open]{padding-bottom:var(--e5)}
+summary{display:flex;align-items:center;gap:10px;min-height:64px;padding:var(--e2) 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>span{flex:1}
+summary strong{line-height:1.3}
+summary small{font-size:var(--t-detalhe);font-variant-numeric:tabular-nums}
+summary::after{margin:0 var(--e1) 0 auto;transition:transform .2s ease-out}
+details[open]>summary::after{transform:rotate(135deg)}
+.vidro>details{border-top:1px solid var(--linha)}
+.vidro>details:first-child{border:0}
+section>.vidro>form+details{margin-top:var(--e5)}
+.vidro>:last-child,.vidro>form:last-child>:last-child{margin-bottom:0}
+#drive .vidro>details:last-child:not([open]){margin-bottom:-14px}
+#drive .vidro>details[open]{padding-bottom:0}
+.aviso{padding:14px var(--e4);border-radius:var(--r-foto);font-size:1rem}
+.aviso.ok{color:var(--texto);background:var(--ok-fundo)}.aviso.erro{color:var(--erro);background:var(--erro-fundo)}
+.teste{margin-top:var(--e4)}.teste p{margin-bottom:var(--e2)}
+.teste img{display:block;width:100%;height:auto;border-radius:var(--r-foto);margin-bottom:var(--e3)}
+[hidden]{display:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav,.capa+.estreito{background:var(--vidro-solido)}}
+@media (prefers-reduced-transparency:reduce){.vidro,nav,.capa+.estreito{background:var(--vidro-solido);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--linha:currentColor;--contorno:currentColor;--contorno-botao:currentColor;--botao-borda:currentColor;--campo-borda:currentColor;--apoio:var(--texto)}.vidro,nav{background:var(--vidro-solido)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}button:active,.botao:active{transform:none}}
+form+.dica{margin-top:var(--e4)}
