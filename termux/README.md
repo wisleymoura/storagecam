@@ -19,9 +19,11 @@ O cartão de memória das câmeras continua gravando normalmente.
 
 ## 1. Preparar as câmeras
 
-- Reserve um IP fixo para cada câmera no roteador (ou desative o DHCP dela no app Mibo,
-  em Redes). Se o IP mudar, a gravação para.
-- Tenha em mãos a chave de acesso de cada câmera, criada no cadastro do app Mibo.
+Não precisa mexer no roteador nem descobrir o IP de cada uma: o StorageCam procura as câmeras na rede e,
+se alguma mudar de IP, a encontra de novo sozinho.
+
+Tenha em mãos só a chave de acesso de cada câmera, criada no cadastro do app Mibo ou impressa na etiqueta.
+Ela é digitada uma vez, ao adicionar a câmera.
 
 ## 2. Preparar o celular
 
@@ -46,8 +48,8 @@ storagecam painel
 No Chrome do próprio celular, abra **http://127.0.0.1:8080** e crie o usuário e a senha. No
 menu do Chrome, use **Adicionar à tela inicial** para abrir como um app.
 
-Nos outros aparelhos do Wi-Fi, abra `http://IP-DO-CELULAR:8080`. Reserve também o IP do celular no
-roteador. A conexão não é criptografada: use uma senha exclusiva e nunca abra essa porta para a
+Nos outros aparelhos do Wi-Fi, abra `http://IP-DO-CELULAR:8080`. Se o endereço do celular mudar, é só
+usar o novo. A conexão não é criptografada: use uma senha exclusiva e nunca abra essa porta para a
 internet.
 
 Esqueceu a senha? Rode `storagecam senha` no Termux e crie outra no painel.
