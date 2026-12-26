@@ -25,7 +25,7 @@ a câmera, o vídeo já está fora dela.
 4. Em Configurações, toque em **Conectar com o Google** e escolha a sua conta.
 5. Toque em **Iniciar gravação** e permita que o app funcione sem restrição de bateria.
 
-Deixe o celular na tomada, em local ventilado. O painel não é criptografado: use uma senha exclusiva e
+Deixe o celular na tomada e no Wi-Fi. O painel não é criptografado: use uma senha exclusiva e
 nunca abra a porta 8090 para a internet.
 
 ## Código
